@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24152f">
+  <title>For Jim — A Birthday Surprise</title>
+  <style>
+    :root {
+      --ink: #fff8fc;
+      --muted: #e6d5e5;
+      --pink: #ff8fbd;
+      --rose: #ff547f;
+      --purple: #a78bfa;
+      --glass: rgba(255,255,255,.10);
+      --line: rgba(255,255,255,.19);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,110,170,.23), transparent 32%),
+        radial-gradient(circle at 85% 30%, rgba(167,139,250,.22), transparent 35%),
+        linear-gradient(145deg, #160f26, #321a39 52%, #1b1734);
+      min-height: 100vh; overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button {
+      cursor: pointer; border: 0; border-radius: 999px; padding: 12px 20px;
+      color: #27152d; background: linear-gradient(110deg, #ffc0d9, #c4b5fd);
+      font-weight: bold; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      transition: transform .2s, filter .2s;
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    button.secondary { color: var(--ink); background: rgba(255,255,255,.12); border: 1px solid var(--line); }
+    .wrap { width: min(1080px, 92%); margin: auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:18px 0; gap:12px; }
+    .brand { letter-spacing: .12em; font-size: .82rem; color: #ffd6e7; text-transform: uppercase; }
+    .pill { border:1px solid var(--line); border-radius:999px; padding:8px 12px; color:var(--muted); font-size:.85rem; }
+    .hero { min-height: 84vh; display:grid; place-items:center; text-align:center; padding:55px 0 75px; }
+    .hero-inner { max-width:760px; }
+    .eyebrow { color:#ffc0dc; letter-spacing:.22em; text-transform:uppercase; font-size:.78rem; }
+    h1 { font-size:clamp(3rem, 9vw, 6.5rem); line-height:.98; margin:18px 0; font-weight:normal; }
+    h1 span { color:#ff9dc8; font-style:italic; }
+    .lead { color:var(--muted); font-size:clamp(1.05rem, 2.5vw, 1.3rem); line-height:1.7; }
+    .hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:28px; }
+    .sparkle { font-size:1.5rem; animation: float 3s ease-in-out infinite; display:inline-block; }
+    @keyframes float { 50% { transform:translateY(-12px) rotate(8deg); } }
+    section { padding:65px 0; }
+    .section-head { text-align:center; margin-bottom:28px; }
+    .section-head h2 { font-size:clamp(2rem,5vw,3.3rem); font-weight:normal; margin:8px 0; }
+    .section-head p { color:var(--muted); line-height:1.6; }
+    .card { background:var(--glass); border:1px solid var(--line); border-radius:24px; padding:clamp(18px,4vw,30px); backdrop-filter:blur(12px); box-shadow:0 18px 55px rgba(0,0,0,.18); }
+    .count-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:720px; margin:24px auto 0; }
+    .count-box { padding:20px 8px; border-radius:18px; background:rgba(255,255,255,.1); border:1px solid var(--line); }
+    .count-box strong { display:block; font-size:clamp(1.8rem,5vw,3rem); color:#ffc0dc; font-weight:normal; }
+    .count-box span { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; }
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .photo { min-height:210px; border-radius:18px; overflow:hidden; position:relative; background:linear-gradient(135deg,#704568,#302347); border:1px solid var(--line); }
+    .photo img { width:100%; height:100%; min-height:210px; object-fit:cover; display:block; transition:transform .4s; }
+    .photo:hover img { transform:scale(1.05); }
+    .photo figcaption { position:absolute; bottom:0; left:0; right:0; padding:25px 12px 12px; background:linear-gradient(transparent,rgba(0,0,0,.75)); font-size:.95rem; }
+    .story { max-width:760px; margin:auto; display:grid; gap:14px; }
+    .story-item { display:grid; grid-template-columns:90px 1fr; gap:16px; align-items:start; }
+    .story-date { color:#ffc0dc; font-size:.9rem; padding-top:4px; }
+    .story-item h3 { margin:0 0 6px; font-size:1.2rem; font-weight:normal; }
+    .story-item p { margin:0; color:var(--muted); line-height:1.6; }
+    .letter { max-width:760px; margin:auto; text-align:center; }
+    .envelope { font-size:4rem; margin:10px 0; }
+    .letter-text { display:none; text-align:left; line-height:1.9; color:#fff0f7; white-space:pre-line; margin-top:22px; }
+    .letter-text.show { display:block; animation:appear .6s ease; }
+    @keyframes appear { from { opacity:0; transform:translateY(12px); } to {opacity:1; transform:none;} }
+    .gifts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .gift { min-height:180px; display:grid; place-items:center; text-align:center; }
+    .gift .emoji { font-size:3rem; display:block; margin-bottom:10px; }
+    .gift p { color:var(--muted); margin:8px 0 0; line-height:1.5; }
+    .reasons { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .reason { padding:17px; border-radius:16px; background:rgba(255,255,255,.09); border:1px solid var(--line); line-height:1.6; }
+    .quiz { max-width:700px; margin:auto; }
+    .quiz-question { font-size:1.25rem; margin-bottom:16px; }
+    .quiz-options { display:grid; gap:10px; }
+    .quiz-options button { width:100%; text-align:left; color:var(--ink); background:rgba(255,255,255,.10); border:1px solid var(--line); box-shadow:none; }
+    .quiz-options button:hover { background:rgba(255,143,189,.2); }
+    #quizFeedback { min-height:28px; color:#ffd2e5; margin-top:15px; }
+    .cake-wrap { text-align:center; }
+    .cake { font-size:6rem; cursor:pointer; display:inline-block; filter:drop-shadow(0 10px 18px rgba(0,0,0,.3)); transition:transform .3s; }
+    .cake:hover { transform:scale(1.08) rotate(-3deg); }
+    .cake-note { color:var(--muted); }
+    .music-row { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .music-row p { color:var(--muted); }
+    .hidden-message { max-width:700px; margin:auto; text-align:center; }
+    .hidden-message input { width:min(100%,340px); padding:13px 16px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.1); color:white; outline:none; }
+    .hidden-message input::placeholder { color:#d9c6dc; }
+    #secretResult { color:#ffd1e5; min-height:30px; margin-top:16px; }
+    footer { text-align:center; padding:45px 0 60px; color:#d8c4dc; }
+    .heart { position:fixed; bottom:-30px; z-index:5; pointer-events:none; animation:rise 5s linear forwards; opacity:.8; }
+    @keyframes rise { to { transform:translateY(-110vh) rotate(35deg); opacity:0; } }
+    .confetti { position:fixed; top:-15px; z-index:20; pointer-events:none; animation:fall 3s linear forwards; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+    @media(max-width:700px) {
+      .gallery { grid-template-columns:repeat(2,1fr); }
+      .gifts { grid-template-columns:1fr; }
+      .count-grid { grid-template-columns:repeat(2,1fr); }
+      .story-item { grid-template-columns:70px 1fr; }
+    }
+    @media(max-width:420px) { .gallery,.reasons { grid-template-columns:1fr; } .photo,.photo img { min-height:250px; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <div class="brand">A little universe for my Jim ✦</div>
+    <div class="pill">21 December 2026</div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-inner">
+        <div class="sparkle">✦　♡　✦</div>
+        <p class="eyebrow">A tiny surprise, made with care,caz u are rare</p>
+        <h1>Happy Birthday my bhondu,<br><span>Jim</span> ♡</h1>
+        <p class="lead">This little corner of the internet is filled with memories, a small surpeise i just made for u.</p>
+        <div class="hero-actions">
+          <button onclick="startJourney()">Begin the surprise ✨</button>
+          <button class="secondary" onclick="document.getElementById('countdown').scrollIntoView()">countdown for this special day when my bhodor baccha born</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="countdown">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The very very special day</p><h2>Counting down to u mah baccha</h2>
+          <p>21 December 2026 · tik tik tik!i'm so excited</p>
+        </div>
+        <div class="count-grid">
+          <div class="count-box"><strong id="days">--</strong><span>Days</span></div>
+          <div class="count-box"><strong id="hours">--</strong><span>Hours</span></div>
+          <div class="count-box"><strong id="minutes">--</strong><span>Minutes</span></div>
+          <div class="count-box"><strong id="seconds">--</strong><span>Seconds</span></div>
+        </div>
+        <p id="countdownNote" style="text-align:center;color:var(--muted);margin-top:18px"></p>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow"><h1>one by one our memories</h1></p><h2>come on,let's take a little trip down memory lane</h2><p>Even though we have countless memories together, let me revisit a few of them <3.</p></div>
+        <div class="story">
+          <article class="card story-item"><div class="story-date">mem 1</div><div><h3>Begining of our story</h3><p>where our friendship began so unexpectedly,now we become two souls so deeply connected & inseparable. But what if i had never send u that 1st msg(scary)</p></div></article>
+          <article class="card story-item"><div class="story-date">mem 2</div><div><h3>Melting moments</h3><p>I love how you chose me as your bestfriend and shared every little things and then our emotional patch-ups after fights bring my heart so much peace and that day when u spent whole night talking on audio call,and next day this stolen rose,and sleepless nights filled with conversations that never made us tired.</p></div></article>
+          <article class="card story-item"><div class="story-date">mem 3</div><div><h3>peacefull moments</h3><p>even our souls had already held hands long before but I held your hand was while crossing the road and you held mine in the fair and i hope that until our last breath,neither of us ever lets go of the other's hand. our first huggii,kissii,and all those crazy things and nothing feels more peaceful than resting my head on your shoulder, and seeing u lie in my lap like choto baccha,enjoying head massage and the first time u fed me with your hands.These little moments feel like home to me. .</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">tera cutie cutie photos</p><h2>myy Papaa's gallery</h2><p>dekh hazaro photos me se sirf 6 hi de paya..tera photo click karna waise bhi so diffucult.</p></div>
+        <div class="gallery">
+          <figure class="photo"><img src="imagejim/baby jim.jpg" alt="Add your first favourite photo" onerror="this.style.display='none'"><figcaption>My gullu mullu bacchaa</figcaption></figure>
+          <figure class="photo"><img src="imagejim/firstmet.jpg" alt="Add another favourite photo" onerror="this.style.display='none'"><figcaption>A memory worth keeping</figcaption></figure>
+          <figure class="photo"><img src="imagejim/flower.jpg" alt="Add another favourite photo" onerror="this.style.display='none'"><figcaption>That happy little day</figcaption></figure>
+          <figure class="photo"><img src="imagejim/handujim.jpg" alt="Add another favourite photo" onerror="this.style.display='none'"><figcaption>Handsome bacchaa</figcaption></figure>
+          <figure class="photo"><img src="imagejim/mela.jpg" alt="Add another favourite photo" onerror="this.style.display='none'"><figcaption>Just us being us</figcaption></figure>
+          <figure class="photo"><img src="imagejim/mybd.jpg" alt="Add another favourite photo" onerror="this.style.display='none'"><figcaption>My cutie bestesttt Papaa..love u</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Just for you</p><h2>A letter, from me to you</h2></div>
+        <div class="card letter">
+          <div class="envelope">💌</div>
+          <p class="lead">There's something I wanted you to read...</p>
+          <button onclick="openLetter()">Open your letter bhodor baccha</button>
+          <div class="letter-text" id="letterText">Dear Jim,
+
+Happiest Birthday to u! tui sarajibon emon e special thakbi amar kache. tor theke onek kichu sikhechi.but sometimes ami toke thik bujhe uthte pari na, konodin up abr konodin down whatever cheer hok or upset hok amk tui anytime tor pase pabi. ami chai tor jibon ta success a bhore jak life er sob step jeno bright hoy.and amader endless plan sob jeno amra eksathe execute kori. never stop believing in yourself. You deserve a day that feels as wonderful as the person you are. Let's begin an endless story together....
+
+Your stupid Pam ♡</div>
+     
+      </div>
+    </section>s
+
+    <section id="gifts">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Pick a present</p><h2>Three little virtual gifts</h2><p>Tap each gift to reveal what's inside.</p></div>
+        <div class="gifts">
+          <div class="card gift"><div><span class="emoji">🎁</span><button onclick="revealGift(0)">Open gift 1</button><p id="gift0">hehehee..i'm the gift</p></div></div>
+          <div class="card gift"><div><span class="emoji">🎀</span><button onclick="revealGift(1)">Open gift 2</button><p id="gift1">lots of hugssss..tight wala</p></div></div>
+          <div class="card gift"><div><span class="emoji">💝</span><button onclick="revealGift(2)">Open gift 3</button><p id="gift2">lots of kissii..whole body</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="quiz">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">A tiny challenge</p><h2>chal fatafat ans de</h2></div>
+        <div class="card quiz">
+          <div id="quizQuestion" class="quiz-question"></div>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" aria-live="polite"></div>
+          <button id="nextQuestion" style="display:none;margin-top:12px" onclick="nextQuiz()">Next question</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="music">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Press play</p><h2>A song for the moment</h2><p>Add an audio file you have permission to use.</p></div>
+        <div class="card music-row">
+          <button onclick="toggleMusic()" id="musicButton">▶ Play our song</button>
+          <p id="musicStatus">no one is the best in the world like u to me.</p>
+          <audio id="song" src="musicjim/tumse bahetar.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section id="cake">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Make a wish</p><h2>One birthday cake, just for you</h2></div>
+        <div class="card cake-wrap">
+          <div class="cake" onclick="wishTime()" role="button" tabindex="0" aria-label="Tap the cake">🎂</div>
+          <p class="cake-note" id="cakeNote">Tap the cake to make a wish and celebrate!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="secret">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">One last little secret</p><h2>A hidden message</h2><p>Hint:we paired in wp same name.</p></div>
+        <div class="card hidden-message">
+          <input id="secretInput" type="text" placeholder="Enter the secret word..." autocomplete="off">
+          <button onclick="unlockSecret()">Unlock</button>
+          <p id="secretResult" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Made with care, little details and lots of memories. ♡<br>
+    <span style="font-size:.85rem">Happy Birthday, Jim · 21.12.2026</span>
+  </footer>
+
+  <script>
+    // Birthday countdown: local browser time on 21 December 2026.
+    const birthday = new Date(2026, 11, 21, 0, 0, 0);
+    function updateCountdown() {
+      const now = new Date();
+      const diff = birthday - now;
+      if (diff <= 0) {
+        ["days","hours","minutes","seconds"].forEach(id => document.getElementById(id).textContent = "0");
+        document.getElementById("countdownNote").textContent = "It's the birthday celebration day! 🎉";
+        return;
+      }
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = Math.floor(diff / 3600000) % 24;
+      document.getElementById("minutes").textContent = Math.floor(diff / 60000) % 60;
+      document.getElementById("seconds").textContent = Math.floor(diff / 1000) % 60;
+      document.getElementById("countdownNote").textContent = "A special day is getting closer...";
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function startJourney() {
+      document.getElementById("countdown").scrollIntoView({behavior:"smooth"});
+      burstHearts();
+    }
+    function openLetter() {
+      document.getElementById("letterText").classList.toggle("show");
+      burstHearts();
+    }
+
+    const gifts = [
+      "🎟️ Gift 1: One promise to always there for u..",
+      "🌟 Gift 2: promise to celebrate every bd with u..",
+      "💌 Gift 3: i'll always be yours..."
+    ];
+    function revealGift(index) {
+      document.getElementById("gift" + index).textContent = gifts[index];
+      burstHearts();
+    }
+
+    // EDIT these sample questions and answers to match your own memories.
+    const quizData = [
+      {q:"Which kind of day would we enjoy most together?", a:["A relaxed day out","A movie and snacks","A long walk and chatting"], correct:0},
+      {q:"What is one thing that always makes us laugh?", a:["Random conversation",Our silly jokes","Funny videos"], correct:0},
+      {q:"What should our next memory be?", a:["A full day with u","A little adventure","Trying something crazy"], correct:2,}
+    ];
+    let quizIndex = 0;
+    function showQuiz() {
+      const item = quizData[quizIndex]
+      document.getElementById("quizQuestion").textContent = (quizIndex+1) + ". " + item.q;
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("nextQuestion").style.display = "none";
+      const box = document.getElementById("quizOptions");
+      box.innerHTML = "";
+      item.a.forEach((answer, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = answer;
+        btn.onclick = () => {
+          document.getElementById("quizFeedback").textContent =
+            i === item.correct ? "You got it! ♡ " + item.note : "Not quite! Here's a little hint: " + item.note;
+          document.getElementById("nextQuestion").style.display = "inline-block";
+          [...box.querySelectorAll("button")].forEach(b => b.disabled = true);
+        };
+        box.appendChild(btn);
+      });
+    }
+    function nextQuiz() {
+      quizIndex++;
+      if (quizIndex >= quizData.length) {
+        document.getElementById("quizQuestion").textContent = "You reached the end! 🎉";
+        document.getElementById("quizOptions").innerHTML = "";
+        document.getElementById("quizFeedback").textContent = " Here's to more memories!";
+        document.getElementById("nextQuestion").style.display = "none";
+      } else showQuiz();
+    }
+    showQuiz();
+
+    const song = document.getElementById("song");
+    async function toggleMusic() {
+      const button = document.getElementById("musicButton");
+      const status = document.getElementById("musicStatus");
+      if (song.paused) {
+        try {
+          await song.play();
+          button.textContent = "⏸ Pause song";
+          status.textContent = "Now playing ♫";
+        } catch {
+          status.textContent = "Add music/song.mp3 to your project folder, then try again.";
+        }
+      } else {
+        song.pause();
+        button.textContent = "▶ Play our song";
+        status.textContent = "Paused";
+      }
+    }
+    song.addEventListener("ended", () => {
+      document.getElementById("musicButton").textContent = "▶ chal gana chala";
+      document.getElementById("musicStatus").textContent = "loh khatam ho gya";
+    });
+
+    function wishTime() {
+      document.getElementById("cakeNote").textContent = "Wish made! May our all years will be full of good things--pam+jim. ✨";
+      confetti();
+    }
+    function unlockSecret() {
+      const word = document.getElementById("secretInput").value.trim().toLowerCase();
+      // Change "forever" the first wp name we pair.
+      document.getElementById("secretResult").textContent =
+        word === "forever" ? "You found it! Your little reminder: You matter so much to me,and you yourself are the most precious person in my life. BTW, i don't wanna u to be happy just today, but every single day & seeing u feeling low or unhappy breaks me too.. ♡" :
+        "Not quite! Try the first wp name that we paired.";
+    }
+    function burstHearts() {
+      const symbols = ["♡","♥","✦","💗"];
+      for (let i=0; i<14; i++) {
+        const el = document.createElement("span");
+        el.className = "heart";
+        el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.left = Math.random()*100 + "vw";
+        el.style.fontSize = (14 + Math.random()*18) + "px";
+        el.style.animationDuration = (3 + Math.random()*3) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 6000);
+      }
+    }
+    function confetti() {
+      const symbols = ["✦","✧","♥","•"];
+      for (let i=0; i<55; i++) {
+        const el = document.createElement("span");
+        el.className = "confetti";
+        el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.left = Math.random()*100 + "vw";
+        el.style.color = ["#ff9dc8","#c4b5fd","#fff0a8"][i%3];
+        el.style.fontSize = (12 + Math.random()*18) + "px";
+        el.style.animationDelay = Math.random() + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
+  </script>
+</body>
+</html>
